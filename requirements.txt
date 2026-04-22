@@ -1,0 +1,14 @@
+streamlit
+pandas
+numpy
+scikit-learn
+spacy
+python-docx
+pdfplumber
+matplotlib
+plotly
+fpdf
+requests
+python-dotenv
+google-generativeai
+pytrends

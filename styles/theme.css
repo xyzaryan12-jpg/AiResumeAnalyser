@@ -1,0 +1,805 @@
+/* ============================================================
+   Resume Analyser Bot — Dark Professional Theme
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* ── Root & Body ─────────────────────────────────────────── */
+:root {
+  --bg:           #0D1117;
+  --card:         #161B22;
+  --border:       #21262D;
+  --accent:       #58A6FF;
+  --accent-glow:  rgba(88, 166, 255, 0.25);
+  --purple:       #A371F7;
+  --success:      #3FB950;
+  --warning:      #E3B341;
+  --danger:       #F78166;
+  --text:         #C9D1D9;
+  --muted:        #8B949E;
+  --heading:      #FFFFFF;
+  --radius:       12px;
+  --radius-sm:    8px;
+  --shadow-card:  0 4px 24px rgba(0,0,0,0.5);
+  --shadow-glow:  0 0 20px rgba(88,166,255,0.15);
+  --transition:   all 0.25s cubic-bezier(0.4,0,0.2,1);
+}
+
+html, body, [class*="css"] {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+/* ── Streamlit App Background ────────────────────────────── */
+.stApp {
+  background-color: var(--bg) !important;
+}
+
+.main .block-container {
+  padding-top: 1.5rem !important;
+  padding-bottom: 3rem !important;
+  max-width: 1200px !important;
+}
+
+/* ── Hide Default Streamlit Chrome ───────────────────────── */
+#MainMenu { visibility: hidden; }
+footer { visibility: hidden; }
+header { visibility: hidden; }
+
+/* ── Header Bar ──────────────────────────────────────────── */
+.rab-header {
+  background: linear-gradient(135deg, #161B22 0%, #0D1117 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 1.2rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.rab-logo {
+  font-size: 1.8rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, var(--accent), var(--purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+
+.rab-tagline {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: 3px;
+  font-weight: 400;
+}
+
+.rab-github-link {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  transition: var(--transition);
+}
+
+.rab-github-link:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-glow);
+}
+
+/* ── Glassmorphism Metric Cards ──────────────────────────── */
+.metric-card {
+  background: rgba(22, 27, 34, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.metric-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.metric-card.accent::before  { background: linear-gradient(90deg, var(--accent), var(--purple)); }
+.metric-card.success::before { background: var(--success); }
+.metric-card.danger::before  { background: var(--danger); }
+
+.metric-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-glow);
+  border-color: rgba(88,166,255,0.3);
+}
+
+.metric-card .metric-value {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--heading);
+  line-height: 1;
+  margin: 0.5rem 0;
+}
+
+.metric-card .metric-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.metric-card .metric-delta {
+  font-size: 0.82rem;
+  margin-top: 6px;
+}
+
+/* ── Skill Pill Badges ───────────────────────────────────── */
+.skill-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin: 3px 4px;
+  letter-spacing: 0.02em;
+  transition: var(--transition);
+}
+
+.skill-badge:hover { transform: scale(1.05); }
+
+.skill-badge.matched {
+  background: rgba(63, 185, 80, 0.18);
+  color: #3FB950;
+  border: 1px solid rgba(63, 185, 80, 0.4);
+}
+
+.skill-badge.partial {
+  background: rgba(227, 179, 65, 0.18);
+  color: #E3B341;
+  border: 1px solid rgba(227, 179, 65, 0.4);
+}
+
+.skill-badge.missing {
+  background: rgba(247, 129, 102, 0.18);
+  color: #F78166;
+  border: 1px solid rgba(247, 129, 102, 0.4);
+}
+
+/* ── Skill Badge Container ───────────────────────────────── */
+.skill-badges-container {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.2rem;
+  margin: 0.5rem 0;
+}
+
+.skill-badges-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.skill-badges-title.matched { color: #3FB950; }
+.skill-badges-title.partial  { color: #E3B341; }
+.skill-badges-title.missing  { color: #F78166; }
+
+/* ── Upload Zone Cards ───────────────────────────────────── */
+.upload-zone {
+  background: var(--card);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  text-align: center;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.upload-zone:hover {
+  border-color: var(--accent);
+  background: rgba(88,166,255,0.05);
+}
+
+.upload-zone .upload-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.upload-zone .upload-label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--heading);
+  margin-bottom: 4px;
+}
+
+.upload-zone .upload-hint {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* ── File Preview Card ───────────────────────────────────── */
+.file-preview-card {
+  background: rgba(63,185,80,0.07);
+  border: 1px solid rgba(63,185,80,0.3);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 1.2rem;
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.file-preview-card .file-icon {
+  font-size: 1.6rem;
+  flex-shrink: 0;
+}
+
+.file-preview-card .file-info .file-name {
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--heading);
+}
+
+.file-preview-card .file-info .file-meta {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ── Progress Bar Steps ──────────────────────────────────── */
+.progress-steps {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+  margin: 1rem 0;
+  position: relative;
+}
+
+.progress-steps::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0; right: 0;
+  height: 2px;
+  background: var(--border);
+  transform: translateY(-50%);
+  z-index: 0;
+}
+
+.progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  z-index: 1;
+}
+
+.progress-step .step-dot {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 2px solid var(--border);
+  background: var(--bg);
+  transition: var(--transition);
+}
+
+.progress-step.active .step-dot {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 16px var(--accent-glow);
+  animation: pulse 1.5s infinite;
+}
+
+.progress-step.done .step-dot {
+  background: var(--success);
+  border-color: var(--success);
+  color: #fff;
+}
+
+.progress-step .step-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.progress-step.active .step-label { color: var(--accent); }
+.progress-step.done .step-label   { color: var(--success); }
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 8px var(--accent-glow); }
+  50%       { box-shadow: 0 0 24px rgba(88,166,255,0.5); }
+}
+
+/* ── Section Headers ─────────────────────────────────────── */
+.section-header {
+  background: linear-gradient(135deg, var(--card) 0%, rgba(88,166,255,0.05) 100%);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 1rem 1.5rem;
+  margin: 1.5rem 0 1rem;
+}
+
+.section-header h2 {
+  color: var(--heading) !important;
+  font-size: 1.2rem !important;
+  font-weight: 700 !important;
+  margin: 0 !important;
+}
+
+.section-header p {
+  color: var(--muted) !important;
+  font-size: 0.85rem !important;
+  margin: 4px 0 0 !important;
+}
+
+/* ── Tab Styling ─────────────────────────────────────────── */
+.stTabs [data-baseweb="tab-list"] {
+  background-color: var(--card) !important;
+  border-radius: var(--radius) !important;
+  padding: 4px !important;
+  gap: 4px !important;
+  border: 1px solid var(--border);
+}
+
+.stTabs [data-baseweb="tab"] {
+  color: var(--muted) !important;
+  border-radius: var(--radius-sm) !important;
+  font-weight: 500 !important;
+  font-size: 0.88rem !important;
+  padding: 0.5rem 1.2rem !important;
+  transition: var(--transition) !important;
+}
+
+.stTabs [aria-selected="true"] {
+  background-color: rgba(88,166,255,0.15) !important;
+  color: var(--accent) !important;
+  font-weight: 600 !important;
+}
+
+.stTabs [data-baseweb="tab-panel"] {
+  padding: 1.5rem 0 0 !important;
+}
+
+/* ── Sidebar / Nav Panel ─────────────────────────────────── */
+[data-testid="stSidebar"] {
+  background-color: var(--card) !important;
+  border-right: 1px solid var(--border) !important;
+}
+
+[data-testid="stSidebar"] .stMarkdown {
+  color: var(--text) !important;
+}
+
+/* ── Streamlit Widgets Dark Override ─────────────────────── */
+.stTextInput > div > div > input,
+.stTextArea > div > div > textarea {
+  background-color: var(--card) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+.stTextInput > div > div > input:focus,
+.stTextArea > div > div > textarea:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 2px var(--accent-glow) !important;
+}
+
+.stSelectbox > div > div {
+  background-color: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text) !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+/* ── Analyze Button ──────────────────────────────────────── */
+div[data-testid="stButton"] > button {
+  background: linear-gradient(135deg, var(--accent), var(--purple)) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: var(--radius) !important;
+  font-weight: 700 !important;
+  font-size: 1rem !important;
+  padding: 0.75rem 2rem !important;
+  letter-spacing: 0.03em !important;
+  transition: var(--transition) !important;
+  box-shadow: 0 4px 16px rgba(88,166,255,0.3) !important;
+}
+
+div[data-testid="stButton"] > button:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 24px rgba(88,166,255,0.45) !important;
+}
+
+div[data-testid="stButton"] > button:active {
+  transform: translateY(0px) !important;
+}
+
+/* ── Download Buttons ────────────────────────────────────── */
+div[data-testid="stDownloadButton"] > button {
+  background: rgba(88,166,255,0.1) !important;
+  color: var(--accent) !important;
+  border: 1px solid rgba(88,166,255,0.3) !important;
+  border-radius: var(--radius-sm) !important;
+  font-weight: 600 !important;
+  transition: var(--transition) !important;
+}
+
+div[data-testid="stDownloadButton"] > button:hover {
+  background: rgba(88,166,255,0.2) !important;
+  border-color: var(--accent) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* ── Metric Widgets ──────────────────────────────────────── */
+[data-testid="stMetric"] {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  padding: 1rem 1.2rem !important;
+}
+
+[data-testid="stMetric"] label {
+  color: var(--muted) !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.07em !important;
+}
+
+[data-testid="stMetric"] [data-testid="stMetricValue"] {
+  color: var(--heading) !important;
+  font-size: 1.8rem !important;
+  font-weight: 800 !important;
+}
+
+/* ── Expander ────────────────────────────────────────────── */
+details[data-testid="stExpander"] {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  overflow: hidden;
+}
+
+details[data-testid="stExpander"] summary {
+  color: var(--text) !important;
+  font-weight: 600 !important;
+  padding: 0.75rem 1rem !important;
+}
+
+details[data-testid="stExpander"] summary:hover {
+  background: rgba(88,166,255,0.05) !important;
+  color: var(--accent) !important;
+}
+
+/* ── Alert / Info Boxes ──────────────────────────────────── */
+.stAlert {
+  background-color: var(--card) !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+div[data-testid="stInfo"] {
+  background: rgba(88,166,255,0.08) !important;
+  border: 1px solid rgba(88,166,255,0.25) !important;
+  border-radius: var(--radius-sm) !important;
+  color: var(--text) !important;
+}
+
+div[data-testid="stSuccess"] {
+  background: rgba(63,185,80,0.08) !important;
+  border: 1px solid rgba(63,185,80,0.25) !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+div[data-testid="stWarning"] {
+  background: rgba(227,179,65,0.08) !important;
+  border: 1px solid rgba(227,179,65,0.25) !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+div[data-testid="stError"] {
+  background: rgba(247,129,102,0.08) !important;
+  border: 1px solid rgba(247,129,102,0.25) !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+/* ── Dataframe / Table ───────────────────────────────────── */
+[data-testid="stDataFrame"] {
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+}
+
+/* ── Custom Cards (salary, roadmap, etc) ─────────────────── */
+.info-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.4rem;
+  margin-bottom: 1rem;
+  transition: var(--transition);
+}
+
+.info-card:hover {
+  border-color: rgba(88,166,255,0.3);
+  box-shadow: var(--shadow-glow);
+}
+
+.info-card .card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--heading);
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.info-card .card-body {
+  color: var(--text);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+/* ── Roadmap Timeline Card ───────────────────────────────── */
+.roadmap-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.5rem;
+  margin-bottom: 1rem;
+  position: relative;
+  transition: var(--transition);
+}
+
+.roadmap-card:hover {
+  border-color: rgba(88,166,255,0.3);
+  transform: translateX(4px);
+}
+
+.roadmap-card.critical { border-left: 4px solid var(--danger); }
+.roadmap-card.important { border-left: 4px solid var(--warning); }
+.roadmap-card.nice { border-left: 4px solid var(--success); }
+
+.roadmap-card .skill-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--heading);
+  margin-bottom: 6px;
+}
+
+.roadmap-card .skill-meta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.roadmap-card .skill-meta span {
+  font-size: 0.75rem;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ── Trend Badges ────────────────────────────────────────── */
+.trend-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.trend-badge.trending {
+  background: rgba(63,185,80,0.15);
+  color: var(--success);
+  border: 1px solid rgba(63,185,80,0.3);
+}
+
+.trend-badge.declining {
+  background: rgba(247,129,102,0.15);
+  color: var(--danger);
+  border: 1px solid rgba(247,129,102,0.3);
+}
+
+.trend-badge.stable {
+  background: rgba(227,179,65,0.15);
+  color: var(--warning);
+  border: 1px solid rgba(227,179,65,0.3);
+}
+
+/* ── Future-Proof Score ──────────────────────────────────── */
+.future-proof-card {
+  background: linear-gradient(135deg, rgba(88,166,255,0.1), rgba(163,113,247,0.1));
+  border: 1px solid rgba(88,166,255,0.3);
+  border-radius: var(--radius);
+  padding: 2rem;
+  text-align: center;
+}
+
+.future-proof-score {
+  font-size: 4rem;
+  font-weight: 900;
+  background: linear-gradient(90deg, var(--accent), var(--purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+
+/* ── Footer ──────────────────────────────────────────────── */
+.app-footer {
+  text-align: center;
+  padding: 2rem;
+  margin-top: 3rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.app-footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.app-footer a:hover {
+  text-decoration: underline;
+}
+
+/* ── Divider ─────────────────────────────────────────────── */
+hr {
+  border: none !important;
+  border-top: 1px solid var(--border) !important;
+  margin: 1.5rem 0 !important;
+}
+
+/* ── Spinner ─────────────────────────────────────────────── */
+.stSpinner > div {
+  border-top-color: var(--accent) !important;
+}
+
+/* ── File Uploader ───────────────────────────────────────── */
+[data-testid="stFileUploader"] {
+  background: var(--card) !important;
+  border: 2px dashed var(--border) !important;
+  border-radius: var(--radius) !important;
+}
+
+[data-testid="stFileUploader"]:hover {
+  border-color: var(--accent) !important;
+  background: rgba(88,166,255,0.03) !important;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────── */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+/* ── Mock Interview ──────────────────────────────────────── */
+.interview-question {
+  background: linear-gradient(135deg, var(--card), rgba(88,166,255,0.05));
+  border: 1px solid rgba(88,166,255,0.2);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.interview-question .q-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.interview-question .q-text {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--heading);
+  line-height: 1.5;
+}
+
+/* ── Score Ring ──────────────────────────────────────────── */
+.score-ring-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0.5rem 0;
+}
+
+/* ── Salary Card ─────────────────────────────────────────── */
+.salary-highlight {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.salary-highlight .amount {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--success);
+  line-height: 1;
+}
+
+.salary-highlight .label {
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 6px;
+}
+
+.salary-highlight .range {
+  font-size: 0.9rem;
+  color: var(--text);
+  margin-top: 8px;
+}
+
+/* ── Skill Premium Card ──────────────────────────────────── */
+.premium-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 1.2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: var(--transition);
+  margin-bottom: 6px;
+}
+
+.premium-card:hover {
+  border-color: rgba(63,185,80,0.3);
+  background: rgba(63,185,80,0.03);
+}
+
+.premium-card .skill-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.premium-card .premium-value {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--success);
+}
