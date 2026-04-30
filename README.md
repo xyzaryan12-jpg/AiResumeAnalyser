@@ -7,7 +7,7 @@
 ![spaCy](https://img.shields.io/badge/spaCy-3.7-09A3D5?style=for-the-badge&logo=spacy&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-3FB950?style=for-the-badge)
 
-**Resume Analyser Bot — Your AI-Powered Career Co-Pilot | Built by Aryan**
+**Resume Analyser Bot — Your AI-Powered Career Co-Pilot | Built by Aryan, Abhinav and Anush**
 
 *Upload your resume and job description. Get instant skill gap analysis, AI interview prep, salary insights, a learning roadmap, and job market trends — all in one dark, professional dashboard.*
 
@@ -223,8 +223,8 @@ MIT License — see [LICENSE](LICENSE) for details.
 
 <div align="center">
 
-Made with ❤️ by **Aryan**
+Made with ❤️ by **Aryan, Abhinav and Anush**
 
-© 2025 Aryan. All rights reserved.
+© 2025 Aryan, Abhinav and Anush. All rights reserved.
 
 </div>

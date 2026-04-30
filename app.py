@@ -1,7 +1,7 @@
 """
 Resume Analyser Bot — Main Application
 AI-Powered Resume vs Job Description Analyzer
-Made by Aryan
+Made by Aryan, Abhinav and Anush
 """
 
 import os
@@ -69,7 +69,7 @@ def render_header():
         <div class="rab-logo">🤖 Resume Analyser Bot</div>
         <div class="rab-tagline">Your AI-Powered Career Co-Pilot</div>
       </div>
-      <a class="rab-github-link" href="https://github.com/aryan" target="_blank">
+      <a class="rab-github-link" href="https://github.com/xyzaryan12-jpg/AiResumeAnalyser.git" target="_blank">
         ⭐ GitHub
       </a>
     </div>
@@ -87,7 +87,7 @@ def render_sidebar():
             🤖 Resume Analyser Bot
           </div>
           <div style="font-size:0.7rem;color:#8B949E;margin-top:2px;">Your AI Career Co-Pilot</div>
-          <div style="font-size:0.68rem;margin-top:1px;">Made by <strong style="color:#C9D1D9;">Aryan</strong></div>
+Made by <strong style="color:#C9D1D9;">Aryan, Abhinav and Anush</strong>
         </div>
         <hr style="border-color:#21262D;margin:6px 0;">
         """, unsafe_allow_html=True)
@@ -1171,8 +1171,8 @@ else:
     # Footer on empty state too
     st.markdown("""
     <div class="app-footer">
-      Made with ❤️ by <strong>Aryan</strong> &nbsp;|&nbsp; 
-      <a href="https://github.com/aryan">GitHub</a> &nbsp;|&nbsp;
+      Made with ❤️ by <strong>Aryan | Abhinav | Anush</strong> &nbsp;|&nbsp; 
+      <a href="https://github.com/xyzaryan12-jpg/AiResumeAnalyser.git">GitHub</a> &nbsp;|&nbsp;
       Resume Analyser Bot v2.0
     </div>
     """, unsafe_allow_html=True)
