@@ -223,7 +223,7 @@ MIT License — see [LICENSE](LICENSE) for details.
 
 <div align="center">
 
-Made with ❤️ by **Aryan, Abhinav and Anush**
+Made with ❤️ by **Aryan**
 
 © 2025 Aryan, Abhinav and Anush. All rights reserved.
 
